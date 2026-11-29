@@ -50,7 +50,7 @@ def build_features(data, columns=None):
 
 def refit_model(info):
     """Backup plan: if the .pkl can't be opened (different library version), re-fit XGBoost quickly."""
-    df = pd.read_csv(HERE / "Telco-Customer-Churn.csv").drop(columns=["customerID"])
+    df = pd.read_csv(HERE / "data" / "Telco-Customer-Churn.csv").drop(columns=["customerID"])
     df["TotalCharges"] = pd.to_numeric(df["TotalCharges"], errors="coerce").fillna(0.0)
     X = build_features(df, columns=info["feature_columns"])
     y = (df["Churn"] == "Yes").astype(int)
@@ -105,10 +105,10 @@ def predict_one(model, info, customer):
 # ---------------------------------------------------------------- loading stuff
 @st.cache_resource
 def get_model_and_info():
-    with open(HERE / "model_info.json") as f:
+    with open(HERE / "results" / "model_info.json") as f:
         info = json.load(f)
     try:
-        model = joblib.load(HERE / "churn_model.pkl")
+        model = joblib.load(HERE / "models" / "churn_model.pkl")
     except Exception:
         model = refit_model(info)
     return model, info
