@@ -289,7 +289,7 @@ st.markdown(f"""
     <span class="pill">⚡ LIVE DEMO · {info['best_model']}</span>
     <h1>Will this customer <span>leave?</span></h1>
     <p>Fill in a customer profile on the left. The model checks it against
-       {info['n_customers']:,} real telecom customers and tells you the churn chance.</p>
+       {info['n_customers']:,} sample telecom customers and tells you the churn chance.</p>
     <div class="chips">
         <div class="chip"><b>{best['ROC-AUC']:.2f}</b><small>ROC-AUC</small></div>
         <div class="chip"><b>{best['Recall (churn)']:.0%}</b><small>churners caught</small></div>
@@ -370,7 +370,7 @@ st.markdown(
 st.write("")
 
 # ---------------------------------------------------------------- tabs
-tab_insights, tab_battle, tab_about = st.tabs(["📊 Model insights", "🥊 Algorithm battle", "🧠 About"])
+tab_insights, tab_battle, tab_about = st.tabs(["Model insights", "Compare models", "About this project"])
 
 with tab_insights:
     m1, m2, m3, m4 = st.columns(4)
@@ -422,27 +422,30 @@ with tab_about:
     a, b = st.columns(2)
     with a:
         st.markdown(f"""
-##### How it works
-1. Clean the telecom data ({info['n_customers']:,} customers, 19 columns)
-2. Turn text columns into numbers (one-hot encoding) and add 2 new features
-3. Split 80% train / 20% test
-4. Tune 3 models, compare them with cross-validation
-5. Save the best one and use it in this app
+### Why I built this
 
-##### Things I fixed from my first try
-- Dropped SMOTE (it made fake in-between rows) and used class weights
-- Used one-hot encoding instead of LabelEncoder
-- Added a "always say No" baseline so I know what accuracy to beat
-- Looked at recall, F1 and ROC-AUC, not only accuracy
+I am Siddu, a final year student in Hyderabad, learning data science and looking for my first Data Analyst role. I wanted one project a recruiter can actually try, not just read in a notebook. Churn felt right for that, because it is a real business problem. A company loses money every time a customer leaves, so finding those customers early matters.
+
+I used the Telco data from Kaggle, {info['n_customers']:,} customers and 21 columns. First I cleaned it in SQL Server, then built the dashboard in Power BI, and then trained the models in Python. The full steps are in the notebook in the GitHub repo.
+
+### What I learned
+
+Accuracy alone does not tell the truth here. If I just guess that no one leaves, I still get 73.5 percent right, because most customers stay. So I had to look at recall and ROC-AUC, and add a baseline that always says No, just to know what I was beating.
+
+I also dropped SMOTE in the end. It was making fake rows in between real customers, and that did not feel right. Class weights worked better for me. TotalCharges was another small headache, it came in as text with some blanks, so I had to convert it before I could use it.
 """)
     with b:
         st.markdown("""
-##### Tech used
-Python, pandas, scikit-learn, XGBoost, Streamlit, Plotly, Matplotlib
+### What is inside
 
-##### Honest limits
-- The data is a public sample dataset, not a real company's customers
-- The % is a model score, not a perfect probability
-- ROC-AUC of ~0.85 is good, not magic. It will still miss some churners
+SQL Server for cleaning, Power BI for the dashboard, and Python for the models. I tried Logistic Regression, Random Forest and XGBoost, tuned each one the same way, and XGBoost came out best on ROC-AUC and recall.
+
+I built this app so you can change one customer and see the answer change. Try the Risky one and the Loyal one in the sidebar, that shows the difference fast.
+
+### What I would do next
+
+I want to add a proper retention list next, the top 100 customers to save first, ranked by risk and monthly charges. I would also like to try a SHAP chart so the reasons are clearer, and test the model on new data to see if it holds up.
+
+One honest note. This is sample data from Kaggle, not a real company's customers. So treat the percent as a guide, not a guarantee. It will still miss some churners.
 """)
-        st.caption("Dataset: IBM Telco Customer Churn (sample data).")
+        st.caption("Dataset: IBM Telco Customer Churn, Kaggle sample data. Built by Siddu Varikuppala, Hyderabad.")
