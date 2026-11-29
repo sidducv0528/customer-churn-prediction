@@ -1,0 +1,113 @@
+{
+  "best_model": "XGBoost",
+  "feature_columns": [
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "tenure",
+    "PhoneService",
+    "PaperlessBilling",
+    "MonthlyCharges",
+    "TotalCharges",
+    "NumServices",
+    "AvgMonthlySpend",
+    "MultipleLines_No phone service",
+    "MultipleLines_Yes",
+    "InternetService_Fiber optic",
+    "InternetService_No",
+    "OnlineSecurity_No internet service",
+    "OnlineSecurity_Yes",
+    "OnlineBackup_No internet service",
+    "OnlineBackup_Yes",
+    "DeviceProtection_No internet service",
+    "DeviceProtection_Yes",
+    "TechSupport_No internet service",
+    "TechSupport_Yes",
+    "StreamingTV_No internet service",
+    "StreamingTV_Yes",
+    "StreamingMovies_No internet service",
+    "StreamingMovies_Yes",
+    "Contract_One year",
+    "Contract_Two year",
+    "PaymentMethod_Credit card (automatic)",
+    "PaymentMethod_Electronic check",
+    "PaymentMethod_Mailed check"
+  ],
+  "results": [
+    {
+      "Model": "Baseline (always No)",
+      "Train Acc": 0.7346467873624423,
+      "Test Acc": 0.7345635202271115,
+      "Precision (churn)": 0.0,
+      "Recall (churn)": 0.0,
+      "F1 (churn)": 0.0,
+      "ROC-AUC": 0.5
+    },
+    {
+      "Model": "Logistic Regression",
+      "Train Acc": 0.7502662406815761,
+      "Test Acc": 0.7388218594748048,
+      "Precision (churn)": 0.5051546391752577,
+      "Recall (churn)": 0.786096256684492,
+      "F1 (churn)": 0.6150627615062761,
+      "ROC-AUC": 0.8406339610943192
+    },
+    {
+      "Model": "Random Forest",
+      "Train Acc": 0.7760028399006035,
+      "Test Acc": 0.7565649396735273,
+      "Precision (churn)": 0.527336860670194,
+      "Recall (churn)": 0.7994652406417112,
+      "F1 (churn)": 0.6354941551540914,
+      "ROC-AUC": 0.8452220413857243
+    },
+    {
+      "Model": "XGBoost",
+      "Train Acc": 0.760915867944622,
+      "Test Acc": 0.7437899219304471,
+      "Precision (churn)": 0.5109612141652614,
+      "Recall (churn)": 0.8101604278074866,
+      "F1 (churn)": 0.6266804550155118,
+      "ROC-AUC": 0.8480508408897156
+    }
+  ],
+  "cv_roc_auc": {
+    "Logistic Regression": 0.8457208964857262,
+    "Random Forest": 0.8476384166605273,
+    "XGBoost": 0.8498367423742238
+  },
+  "best_params": {
+    "Logistic Regression": {
+      "C": 7.579479953348009
+    },
+    "Random Forest": {
+      "max_depth": 9,
+      "max_features": "log2",
+      "min_samples_leaf": 19,
+      "n_estimators": 314
+    },
+    "XGBoost": {
+      "colsample_bytree": 0.6293899908000085,
+      "gamma": 1.325044568707964,
+      "learning_rate": 0.02544166090938368,
+      "max_depth": 3,
+      "min_child_weight": 6,
+      "n_estimators": 205,
+      "reg_lambda": 6.177003278199915,
+      "subsample": 0.6125253169822235
+    }
+  },
+  "confusion_matrix": [
+    [
+      745,
+      290
+    ],
+    [
+      71,
+      303
+    ]
+  ],
+  "n_customers": 7043,
+  "churn_rate": 0.2653698707936959
+}
