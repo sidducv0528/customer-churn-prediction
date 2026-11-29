@@ -17,7 +17,9 @@ A complete, end-to-end churn project: **SQL Server cleaning + Power BI dashboard
 
 ## Live demo
 
-**Streamlit app:** deploy from this repo on Streamlit Community Cloud — pick this repo, main file `app.py`, then Deploy. Add the live link here once it is live.
+**Streamlit app:** https://xhtxdtwjjew7mfqbjeg2bu.streamlit.app/
+
+Live on Streamlit Community Cloud from this repo, main file `app.py`, deployed 29 Nov 2026 and verified working.
 
 ```bash
 pip install -r requirements.txt
