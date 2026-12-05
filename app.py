@@ -395,6 +395,20 @@ with tab_insights:
         st.markdown("##### New customers leave the most")
         st.image(str(ASSETS_DIR / "eda_tenure.png"))
 
+    st.markdown("##### Gains and lift: does ranking by risk actually work?")
+    st.markdown(
+        "Customers are ranked by predicted churn risk, highest first, then split into 10 equal groups "
+        "on the test data (1,409 customers, 374 churners, base churn rate 26.5%). "
+        "The top 10% riskiest customers churn at 76.4%, which is 2.88x the base rate, and hold 28.6% of all churners. "
+        "Contacting the top 30% finds 66.3% of all churners, so a retention team can reach two-thirds of the people "
+        "who will leave by talking to less than a third of the customers.")
+    st.image(str(ASSETS_DIR / "gains_lift.png"))
+    gains_path = HERE / "results" / "gains_lift_deciles.csv"
+    if gains_path.exists():
+        gains = pd.read_csv(gains_path)
+        st.dataframe(gains, height=380, use_container_width=True)
+    st.caption("Gains and lift are computed on the held-out test set, same 80/20 split (random_state 42) as the other metrics.")
+
 with tab_battle:
     st.markdown("I tuned **Logistic Regression, Random Forest and XGBoost** the same way "
                 f"(same search, same {N_TRIES} tries each, 5-fold cross validation) "
