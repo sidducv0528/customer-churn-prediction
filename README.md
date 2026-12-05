@@ -29,6 +29,17 @@ streamlit run app.py
 Try the built-in examples in the sidebar: a risky customer and a loyal customer.
 
 ![Dashboard](powerbi/Churn_Dashboard.png)
+### Demo screenshots
+
+![Main prediction view](assets/demo/01-main-prediction.png)
+
+![Customer profile sidebar](assets/demo/02-sidebar-profile.png)
+
+![Model insights](assets/demo/03-model-insights.png)
+
+![Compare models](assets/demo/04-compare-models.png)
+
+**Video walkthrough (37 seconds):** [assets/demo/demo-walkthrough.mp4](assets/demo/demo-walkthrough.mp4) — opens the live app, switches the "Risky one" preset (87% churn chance) and the "Loyal one" preset (4% churn chance), then scrolls through the Model insights tab. Recorded 5 Dec 2026 from the live Streamlit app.
 
 ---
 
@@ -153,6 +164,12 @@ customer-churn-prediction/
 │   ├── hero_bg.jpg
 │   ├── model_comparison.png
 │   └── roc_curves.png
+│   ├── demo/
+│   │   ├── 01-main-prediction.png
+│   │   ├── 02-sidebar-profile.png
+│   │   ├── 03-model-insights.png
+│   │   ├── 04-compare-models.png
+│   │   └── demo-walkthrough.mp4
 ├── models/
 │   └── churn_model.pkl             # trained XGBoost model
 └── results/
